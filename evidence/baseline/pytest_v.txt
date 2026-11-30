@@ -1,0 +1,12 @@
+# 2026-11-30 09:56 +03 | commit 4ea39af | Python 3.12.6
+============================= test session starts ==============================
+platform darwin -- Python 3.12.6, pytest-8.4.2, pluggy-1.7.0 -- /Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/yagizgokay/Desktop/Software Testing Project/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 2 items
+
+tests/test_starter.py::test_standard_shipping PASSED                     [ 50%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+============================== 2 passed in 0.01s ===============================
