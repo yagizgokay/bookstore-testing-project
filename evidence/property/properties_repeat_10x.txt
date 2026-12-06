@@ -1,0 +1,11 @@
+# 2026-11-30 10:27 +03 | determinism check: property tests repeated 10x on corrected code (derandomize=True)
+run 1: 13 passed in 1.54s
+run 2: 13 passed in 1.52s
+run 3: 13 passed in 1.52s
+run 4: 13 passed in 1.53s
+run 5: 13 passed in 1.56s
+run 6: 13 passed in 1.53s
+run 7: 13 passed in 1.57s
+run 8: 13 passed in 1.56s
+run 9: 13 passed in 1.55s
+run 10: 13 passed in 1.57s

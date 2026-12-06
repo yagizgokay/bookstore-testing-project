@@ -1,0 +1,144 @@
+# 2026-11-30 10:27 +03 | property tests on CORRECTED implementation 1b68ab7 | hypothesis 6.170.24
+============================= test session starts ==============================
+platform darwin -- Python 3.12.6, pytest-8.4.2, pluggy-1.7.0 -- /Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/yagizgokay/Desktop/Software Testing Project/bookstore_project
+plugins: cov-7.1.0, hypothesis-6.170.24
+collecting ... collected 13 items
+
+tests/test_properties.py::test_PB_P1_negative_subtotal_always_raises PASSED [  7%]
+tests/test_properties.py::test_PB_discount_matches_specification PASSED  [ 15%]
+tests/test_properties.py::test_PB_P4_premium_discount_ignores_coupon PASSED [ 23%]
+tests/test_properties.py::test_PB_P3_non_premium_rate_independent_of_subtotal PASSED [ 30%]
+tests/test_properties.py::test_PB_P2_rate_is_monotonic_in_subtotal PASSED [ 38%]
+tests/test_properties.py::test_PB_shipping_matches_specification PASSED  [ 46%]
+tests/test_properties.py::test_PB_S1_free_shipping_at_or_above_threshold PASSED [ 53%]
+tests/test_properties.py::test_PB_S2_premium_shipping_ignores_express PASSED [ 61%]
+tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification PASSED [ 69%]
+tests/test_properties.py::test_PB_T2_discount_is_rounded_down_and_bounded PASSED [ 76%]
+tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted PASSED [ 84%]
+tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state PASSED [ 92%]
+tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest PASSED [100%]
+============================ Hypothesis Statistics =============================
+
+tests/test_properties.py::test_PB_P1_negative_subtotal_always_raises:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_discount_matches_specification:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_P4_premium_discount_ignores_coupon:
+
+  - during generate phase (0.05 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_P3_non_premium_rate_independent_of_subtotal:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_P2_rate_is_monotonic_in_subtotal:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_shipping_matches_specification:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_S1_free_shipping_at_or_above_threshold:
+
+  - during generate phase (0.06 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_S2_premium_shipping_ignores_express:
+
+  - during generate phase (0.04 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_T2_discount_is_rounded_down_and_bounded:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted:
+
+  - during generate phase (0.08 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state:
+
+  - during generate phase (0.07 seconds):
+    - Typical runtimes: < 1ms, of which < 1ms in data generation
+    - 300 passing, 0 failing, and 0 invalid test cases
+
+  - Stopped because settings.max_examples=300
+
+
+tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest:
+
+  - during generate phase (0.44 seconds):
+    - Typical runtimes: ~ 1ms, of which ~ 0-1 ms in data generation
+    - 200 passing, 0 failing, and 0 invalid test cases
+    - Events:
+      * 52.00%, Retried draw from sampled_from([Rule(function=transition, arguments={'oid': sampled_from(['O1', 'O2', 'O3', 'O4', 'UNKNOWN']), 'action': sampled_from(['ship', 'cancel'])}, _cached_hash=-8490870985503224170, arguments_strategies={'action': sampled_from(['ship', 'cancel']), 'oid': sampled_from(['O1', 'O2', 'O3', 'O4', 'UNKNOWN'])}), Rule(function=place, arguments={'oid': sampled_from(['O1', 'O2', 'O3', 'O4']), 'sku': sampled_from(['A', 'B', 'Z']), 'qty': integers(min_value=-1, max_value=12), 'price': integers(min_value=-1, max_value=3000)}, _cached_hash=3103339492654758930, arguments_strategies={'oid': sampled_from(['O1', 'O2', 'O3', 'O4']), 'price': integers(min_value=-1, max_value=3000), 'qty': integers(min_value=-1, max_value=12), 'sku': sampled_from(['A', 'B', 'Z'])})]).filter(RuleStrategy(machine=BookstoreMachine({...}))._rule_is_enabled) to satisfy filter
+
+  - Stopped because settings.max_examples=200
+
+
+============================== 13 passed in 1.28s ==============================

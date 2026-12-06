@@ -21,7 +21,16 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SUITES = {'starter': ['tests/test_starter.py'], 'expanded': ['tests']}
+SUITES = {
+    'starter': ['tests/test_starter.py'],
+    # example-based suite only (starter + Phase A tests)
+    'examples': ['tests/test_starter.py', 'tests/test_pricing.py',
+                 'tests/test_orders.py'],
+    # property-based tests only (Hypothesis)
+    'properties': ['tests/test_properties.py'],
+    # everything under tests/ (examples + properties after round 1)
+    'expanded': ['tests'],
+}
 TIMEOUT_S = 60
 
 

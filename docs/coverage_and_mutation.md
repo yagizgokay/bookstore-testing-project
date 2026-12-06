@@ -135,6 +135,12 @@ Mutation score = killed / (killed + non-equivalent survived) × 100.
   - M15 on `orders.py:14`.
   - M10 and M11 on `pricing.py:26–27`. The starter suite runs `order_total` through `place`, but never asserts the total.
 - **Equal coverage, different strength.** The expanded suite's 100%/100% coverage was already reached on the *defective* code, so coverage could not tell the faulty and the correct implementation apart. The mutation score can: it measures whether the assertions are strong enough to notice a changed value.
+- **Round 2 with property-based tests.** The experiment was repeated after `tests/test_properties.py` was added, using the same 27 mutants and the same corrected baseline:
+  - Example-based only: 100%.
+  - Property-based only: 100%.
+  - All tests: 100%.
+
+  Details are in `docs/property_based_testing.md` §2 and `evidence/mutation/round2_*`. The round 1 results above (`round1_expanded`) were measured before the property tests existed.
 - **Limitations:**
   - The 100% score is relative to these 27 hand-written first-order mutants.
   - It does not cover higher-order faults, faults outside the four operator classes, or behaviour outside the stated input domain (non-integer prices, for example).

@@ -1,6 +1,6 @@
 # Requirement → Test Traceability Matrix
 
-The suite has 95 collected test cases: 2 starter tests, 65 in `test_pricing.py` and 28 in `test_orders.py`. Requirement IDs are defined in `docs/test_design.md` §1.
+The example-based suite has 95 collected test cases: 2 starter tests, 65 in `test_pricing.py` and 28 in `test_orders.py`. In addition, `test_properties.py` has 13 property-based tests (Hypothesis), so the full suite has 108 tests. The property-to-requirement mapping is in `docs/property_based_testing.md` §1. Every requirement P1–L5 is covered by at least one example-based test and at least one property. Requirement IDs are defined in `docs/test_design.md` §1.
 
 "Result on original" is the outcome of the expanded suite against the unmodified implementation (tag `baseline`). Evidence: `evidence/phase_b/expanded_suite_on_original.txt`.
 

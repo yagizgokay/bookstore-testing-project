@@ -1,0 +1,412 @@
+{
+  "summary": {
+    "suite": "properties",
+    "targets": [
+      "tests/test_properties.py"
+    ],
+    "commit": "1b68ab7",
+    "date": "2026-11-30 10:29 +03",
+    "python": "3.12.6",
+    "counts": {
+      "killed": 25,
+      "survived": 0,
+      "equivalent": 1,
+      "invalid": 1,
+      "timeout": 0
+    },
+    "mutation_score_percent": 100.0
+  },
+  "results": [
+    {
+      "id": "M01",
+      "file": "bookstore/pricing.py",
+      "line": 2,
+      "operator": "ROR",
+      "original": "subtotal < 0",
+      "mutant": "subtotal <= 0",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_P2_rate_is_monotonic_in_subtotal",
+        "tests/test_properties.py::test_PB_P3_non_premium_rate_independent_of_subtotal",
+        "tests/test_properties.py::test_PB_P4_premium_discount_ignores_coupon",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_T2_discount_is_rounded_down_and_bounded",
+        "tests/test_properties.py::test_PB_discount_matches_specification"
+      ]
+    },
+    {
+      "id": "M02",
+      "file": "bookstore/pricing.py",
+      "line": 4,
+      "operator": "ROR",
+      "original": "subtotal >= 10000",
+      "mutant": "subtotal > 10000",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_discount_matches_specification"
+      ]
+    },
+    {
+      "id": "M03",
+      "file": "bookstore/pricing.py",
+      "line": 4,
+      "operator": "LCR",
+      "original": "premium and subtotal",
+      "mutant": "premium or subtotal",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_P3_non_premium_rate_independent_of_subtotal",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_discount_matches_specification"
+      ]
+    },
+    {
+      "id": "M04",
+      "file": "bookstore/pricing.py",
+      "line": 5,
+      "operator": "CRP",
+      "original": "return 15",
+      "mutant": "return 10",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_discount_matches_specification"
+      ]
+    },
+    {
+      "id": "M05",
+      "file": "bookstore/pricing.py",
+      "line": 8,
+      "operator": "LCR",
+      "original": "if coupon:",
+      "mutant": "if not coupon:",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_discount_matches_specification"
+      ]
+    },
+    {
+      "id": "M06",
+      "file": "bookstore/pricing.py",
+      "line": 14,
+      "operator": "ROR",
+      "original": "subtotal < 0",
+      "mutant": "subtotal <= 0",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_S2_premium_shipping_ignores_express",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_T2_discount_is_rounded_down_and_bounded",
+        "tests/test_properties.py::test_PB_shipping_matches_specification"
+      ]
+    },
+    {
+      "id": "M07",
+      "file": "bookstore/pricing.py",
+      "line": 16,
+      "operator": "ROR",
+      "original": "subtotal >= 15000",
+      "mutant": "subtotal > 15000",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_S1_free_shipping_at_or_above_threshold",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_shipping_matches_specification"
+      ]
+    },
+    {
+      "id": "M08",
+      "file": "bookstore/pricing.py",
+      "line": 19,
+      "operator": "CRP",
+      "original": "return 500",
+      "mutant": "return 1000",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_S2_premium_shipping_ignores_express",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_shipping_matches_specification"
+      ]
+    },
+    {
+      "id": "M09",
+      "file": "bookstore/pricing.py",
+      "line": 21,
+      "operator": "CRP",
+      "original": "return 1500",
+      "mutant": "return 1000",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_shipping_matches_specification"
+      ]
+    },
+    {
+      "id": "M10",
+      "file": "bookstore/pricing.py",
+      "line": 26,
+      "operator": "AOR",
+      "original": "// 100",
+      "mutant": "/ 100",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_T2_discount_is_rounded_down_and_bounded"
+      ]
+    },
+    {
+      "id": "M11",
+      "file": "bookstore/pricing.py",
+      "line": 27,
+      "operator": "AOR",
+      "original": "subtotal - discount",
+      "mutant": "subtotal + discount",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_T2_discount_is_rounded_down_and_bounded"
+      ]
+    },
+    {
+      "id": "M12",
+      "file": "bookstore/orders.py",
+      "line": 12,
+      "operator": "ROR",
+      "original": "quantity <= 0",
+      "mutant": "quantity < 0",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state",
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M13",
+      "file": "bookstore/orders.py",
+      "line": 12,
+      "operator": "ROR",
+      "original": "unit_price <= 0",
+      "mutant": "unit_price < 0",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state",
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M14",
+      "file": "bookstore/orders.py",
+      "line": 12,
+      "operator": "ROR+CRP",
+      "original": "quantity <= 0",
+      "mutant": "quantity < 1",
+      "equivalent": "For integer quantities (the brief's stated input domain), q <= 0 and q < 1 are true for exactly the same values, so no in-scope input can distinguish them.",
+      "status": "equivalent",
+      "exit_code": 0,
+      "killing_tests": []
+    },
+    {
+      "id": "M15",
+      "file": "bookstore/orders.py",
+      "line": 14,
+      "operator": "ROR",
+      "original": "quantity > self.stock[sku]",
+      "mutant": "quantity >= self.stock[sku]",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state",
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M16",
+      "file": "bookstore/orders.py",
+      "line": 17,
+      "operator": "AOR",
+      "original": "-= quantity",
+      "mutant": "+= quantity",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state",
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M17",
+      "file": "bookstore/orders.py",
+      "line": 24,
+      "operator": "ROR",
+      "original": "!= 'PLACED'",
+      "mutant": "== 'PLACED'",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M18",
+      "file": "bookstore/orders.py",
+      "line": 30,
+      "operator": "ROR",
+      "original": "!= 'PLACED'",
+      "mutant": "== 'PLACED'",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M19",
+      "file": "bookstore/orders.py",
+      "line": 32,
+      "operator": "AOR",
+      "original": "+= order['quantity']",
+      "mutant": "-= order['quantity']",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M20",
+      "file": "bookstore/orders.py",
+      "line": 10,
+      "operator": "LCR",
+      "original": "order_id in self.orders",
+      "mutant": "order_id not in self.orders",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state",
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M21",
+      "file": "bookstore/pricing.py",
+      "line": 4,
+      "operator": "ROR",
+      "original": "subtotal >= 10000",
+      "mutant": "subtotal => 10000",
+      "note": "Deliberately malformed operator to demonstrate the 'invalid' classification (SyntaxError, the program cannot be built).",
+      "status": "invalid",
+      "exit_code": 2,
+      "killing_tests": [
+        "tests/test_properties.py"
+      ]
+    },
+    {
+      "id": "M22",
+      "file": "bookstore/pricing.py",
+      "line": 4,
+      "operator": "CRP",
+      "original": "10000",
+      "mutant": "9999",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_discount_matches_specification"
+      ]
+    },
+    {
+      "id": "M23",
+      "file": "bookstore/pricing.py",
+      "line": 16,
+      "operator": "CRP",
+      "original": "15000",
+      "mutant": "14999",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_S2_premium_shipping_ignores_express",
+        "tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification",
+        "tests/test_properties.py::test_PB_shipping_matches_specification"
+      ]
+    },
+    {
+      "id": "M24",
+      "file": "bookstore/pricing.py",
+      "line": 2,
+      "operator": "CRP",
+      "original": "subtotal < 0",
+      "mutant": "subtotal < -1",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_P1_negative_subtotal_always_raises"
+      ]
+    },
+    {
+      "id": "M25",
+      "file": "bookstore/orders.py",
+      "line": 18,
+      "operator": "CRP",
+      "original": "'quantity': quantity",
+      "mutant": "'quantity': 1",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M26",
+      "file": "bookstore/orders.py",
+      "line": 33,
+      "operator": "CRP",
+      "original": "'CANCELLED'",
+      "mutant": "'SHIPPED'",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest"
+      ]
+    },
+    {
+      "id": "M27",
+      "file": "bookstore/orders.py",
+      "line": 16,
+      "operator": "AOR",
+      "original": "quantity * unit_price",
+      "mutant": "quantity + unit_price",
+      "status": "killed",
+      "exit_code": 1,
+      "killing_tests": [
+        "tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted"
+      ]
+    }
+  ]
+}

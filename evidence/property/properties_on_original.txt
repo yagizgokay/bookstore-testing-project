@@ -1,0 +1,192 @@
+# 2026-11-30 10:27 +03 | property tests on ORIGINAL implementation (tag baseline 4ea39af)
+.F......F.FFF                                                            [100%]
+=================================== FAILURES ===================================
+____________________ test_PB_discount_matches_specification ____________________
+
+    @SETTINGS
+>   @given(s=boundary_subtotals, premium=flags, coupon=flags)
+                   ^^^
+
+tests/test_properties.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 10000, premium = True, coupon = False
+
+    @SETTINGS
+    @given(s=boundary_subtotals, premium=flags, coupon=flags)
+    def test_PB_discount_matches_specification(s, premium, coupon):
+        """Oracle property: P2/P3/P4 for every non-negative subtotal."""
+>       assert discount_rate(s, premium, coupon) == spec_rate(s, premium, coupon)
+E       assert 10 == 15
+E        +  where 10 = discount_rate(10000, True, False)
+E        +  and   15 = spec_rate(10000, True, False)
+E       Failing test case: test_PB_discount_matches_specification(
+E           s=10000,
+E           premium=True,
+E           coupon=False,  # or any other generated value
+E       )
+
+tests/test_properties.py:87: AssertionError
+_________________ test_PB_T1_T2_T3_total_matches_specification _________________
+
+    @SETTINGS
+>   @given(s=boundary_subtotals, premium=flags, coupon=flags, express=flags)
+                   ^^^
+
+tests/test_properties.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 10000, premium = True, coupon = False, express = False
+
+    @SETTINGS
+    @given(s=boundary_subtotals, premium=flags, coupon=flags, express=flags)
+    def test_PB_T1_T2_T3_total_matches_specification(s, premium, coupon, express):
+        total = order_total(s, premium, coupon, express)
+        assert isinstance(total, int)                       # integer cents
+>       assert total == spec_total(s, premium, coupon, express)
+E       assert 9500 == 9000
+E        +  where 9000 = spec_total(10000, True, False, False)
+E       Failing test case: test_PB_T1_T2_T3_total_matches_specification(
+E           # The test always failed when commented parts were varied together.
+E           s=10000,
+E           premium=True,
+E           coupon=False,  # or any other generated value
+E           express=False,  # or any other generated value
+E       )
+
+tests/test_properties.py:145: AssertionError
+______________ test_PB_O5_O7_any_quantity_up_to_stock_is_accepted ______________
+
+    @SETTINGS
+>   @given(stock=st.integers(min_value=1, max_value=50), data=st.data(),
+                   ^^^
+           price=st.integers(min_value=1, max_value=20_000), premium=flags,
+           coupon=flags, express=flags)
+
+tests/test_properties.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties.py:173: in test_PB_O5_O7_any_quantity_up_to_stock_is_accepted
+    shop.place('O1', 'A', qty, price, premium, coupon, express)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x1034cae70>, order_id = 'O1'
+sku = 'A', quantity = 1, unit_price = 1, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+E           Failing test case: test_PB_O5_O7_any_quantity_up_to_stock_is_accepted(
+E               # The test always failed when commented parts were varied together.
+E               stock=1,
+E               data=data(...),
+E               price=1,  # or any other generated value
+E               premium=False,  # or any other generated value
+E               coupon=False,  # or any other generated value
+E               express=False,  # or any other generated value
+E           )
+E           Draw 1 (qty): 1  # or any other generated value
+E           Explanation:
+E               These lines were always and only run by failing test cases:
+E                   /private/var/folders/vw/26c51htd2ng0vtgssbb3851c0000gn/T/tmp.Wuc45oZxFj/bookstore/orders.py:15
+
+bookstore/orders.py:15: ValueError
+_________________ test_PB_O6_invalid_order_never_changes_state _________________
+
+    @SETTINGS
+>   @given(stock=st.integers(min_value=0, max_value=50),
+                   ^^^
+           qty=st.integers(min_value=-50, max_value=100),
+           price=st.integers(min_value=-100, max_value=20_000),
+           sku=st.sampled_from(['A', 'Z']))
+
+tests/test_properties.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_properties.py:190: in test_PB_O6_invalid_order_never_changes_state
+    shop.place('O1', sku, qty, price)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <bookstore.orders.Bookstore object at 0x103188e60>, order_id = 'O1'
+sku = 'A', quantity = 1, unit_price = 1, premium = False, coupon = False
+express = False
+
+    def place(self, order_id, sku, quantity, unit_price, premium=False,
+              coupon=False, express=False):
+        if order_id in self.orders:
+            raise ValueError('duplicate order')
+        if sku not in self.stock or quantity <= 0 or unit_price <= 0:
+            raise ValueError('invalid order')
+        if quantity >= self.stock[sku]:
+>           raise ValueError('insufficient stock')
+E           ValueError: insufficient stock
+E           Failing test case: test_PB_O6_invalid_order_never_changes_state(
+E               stock=1,
+E               qty=1,
+E               price=1,
+E               sku='A',
+E           )
+
+bookstore/orders.py:15: ValueError
+___________________ test_PB_stateful_order_lifecycle.runTest ___________________
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/lib/python3.12/site-packages/hypothesis/stateful.py", line 558, in runTest
+  |     run_state_machine_as_test(cls, settings=self.settings)
+  |   File "/Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/lib/python3.12/site-packages/hypothesis/stateful.py", line 308, in run_state_machine_as_test
+  |     state_machine_test()
+  |   File "/Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/lib/python3.12/site-packages/hypothesis/stateful.py", line 154, in run_state_machine
+  |     @given(st.data())
+  |                ^^^
+  |   File "/Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/lib/python3.12/site-packages/hypothesis/core.py", line 2344, in wrapped_test
+  |     raise the_error_hypothesis_found
+  | BaseExceptionGroup: Hypothesis found 2 distinct failures. (2 sub-exceptions)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/private/var/folders/vw/26c51htd2ng0vtgssbb3851c0000gn/T/tmp.Wuc45oZxFj/tests/test_properties.py", line 246, in transition
+    |     with pytest.raises(ValueError):
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/raises.py", line 712, in __exit__
+    |     fail(f"DID NOT RAISE {self.expected_exceptions[0]!r}")
+    |   File "/Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/lib/python3.12/site-packages/_pytest/outcomes.py", line 177, in fail
+    |     raise Failed(msg=reason, pytrace=pytrace)
+    | Failed: DID NOT RAISE <class 'ValueError'>
+    | Failing test case: <state machine>
+    | state = BookstoreMachine()
+    | state.setup(a=0, b=2)
+    | state.statuses_match_model()
+    | state.stock_is_conserved()
+    | state.place(oid='O2', price=1, qty=1, sku='B')
+    | state.statuses_match_model()
+    | state.stock_is_conserved()
+    | state.transition(action='ship', oid='O2')
+    | state.statuses_match_model()
+    | state.stock_is_conserved()
+    | state.transition(action='cancel', oid='O2')
+    | state.teardown()
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "/private/var/folders/vw/26c51htd2ng0vtgssbb3851c0000gn/T/tmp.Wuc45oZxFj/tests/test_properties.py", line 226, in place
+    |     self.shop.place(oid, sku, qty, price)
+    |   File "/private/var/folders/vw/26c51htd2ng0vtgssbb3851c0000gn/T/tmp.Wuc45oZxFj/bookstore/orders.py", line 15, in place
+    |     raise ValueError('insufficient stock')
+    | ValueError: insufficient stock
+    | Failing test case: <state machine>
+    | state = BookstoreMachine()
+    | state.setup(a=0, b=1)
+    | state.statuses_match_model()
+    | state.stock_is_conserved()
+    | state.place(oid='O1', price=1, qty=1, sku='B')
+    | state.teardown()
+    +------------------------------------
+=========================== short test summary info ============================
+FAILED tests/test_properties.py::test_PB_discount_matches_specification - ass...
+FAILED tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification
+FAILED tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted
+FAILED tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state
+FAILED tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest - ...
+5 failed, 8 passed in 3.04s
