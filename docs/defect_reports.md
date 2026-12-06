@@ -19,7 +19,7 @@ Each defect was then corrected in its own commit. The full suite was re-run afte
 | Root cause | Off-by-one relational operator. The condition is `subtotal > 10000`, but the requirement says "at least". |
 | Proposed correction | `if premium and subtotal >= 10000:` |
 | Detected by design technique | BVA on the discount threshold (on-point value 10,000). The 9,999 and 10,001 tests pass, so only the exact boundary exposes the defect. |
-| Fix commit | see `git log --grep "D-01"` |
+| Fix commit | `5757a17` |
 
 ---
 
@@ -36,7 +36,7 @@ Each defect was then corrected in its own commit. The full suite was re-run afte
 | Root cause | Off-by-one relational operator. The condition is `quantity >= self.stock[sku]` instead of `quantity > self.stock[sku]`. |
 | Proposed correction | `if quantity > self.stock[sku]:` |
 | Detected by design technique | BVA on quantity at the upper valid boundary (quantity = N). N − 1 passes and N + 1 is correctly rejected. |
-| Fix commit | see `git log --grep "D-02"` |
+| Fix commit | `94c85c1` |
 
 ---
 
@@ -53,7 +53,7 @@ Each defect was then corrected in its own commit. The full suite was re-run afte
 | Root cause | Wrong guard. `cancel` rejects only `CANCELLED` (`status == 'CANCELLED'`) instead of every state other than `PLACED`. `ship` uses the correct guard. |
 | Proposed correction | `if order['status'] != 'PLACED':` |
 | Detected by design technique | State-transition table, invalid-transition row SHIPPED × cancel. |
-| Fix commit | see `git log --grep "D-03"` |
+| Fix commit | `2b730e2` |
 
 ---
 
