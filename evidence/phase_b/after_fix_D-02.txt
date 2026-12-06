@@ -1,0 +1,128 @@
+# 2026-11-30 10:06 +03 | after fix D-02
+============================= test session starts ==============================
+platform darwin -- Python 3.12.6, pytest-8.4.2, pluggy-1.7.0 -- /Users/yagizgokay/Desktop/Software Testing Project/bookstore_project/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/yagizgokay/Desktop/Software Testing Project/bookstore_project
+plugins: cov-7.1.0
+collecting ... collected 95 items
+
+tests/test_orders.py::test_O7_successful_order_decreases_stock_and_stores_placed_order PASSED [  1%]
+tests/test_orders.py::test_O7_stored_total_applies_pricing_flags PASSED  [  2%]
+tests/test_orders.py::test_O5_O7_valid_quantity_boundaries[BVA-qty-1] PASSED [  3%]
+tests/test_orders.py::test_O5_O7_valid_quantity_boundaries[BVA-qty-N-1] PASSED [  4%]
+tests/test_orders.py::test_O5_O7_valid_quantity_boundaries[BVA-qty-N-exact-stock-O5] PASSED [  5%]
+tests/test_orders.py::test_O4_minimum_positive_unit_price_is_accepted PASSED [  6%]
+tests/test_orders.py::test_O6_invalid_order_raises_and_changes_nothing[O2-unknown-sku] PASSED [  7%]
+tests/test_orders.py::test_O6_invalid_order_raises_and_changes_nothing[O3-BVA-qty-0] PASSED [  8%]
+tests/test_orders.py::test_O6_invalid_order_raises_and_changes_nothing[O3-BVA-qty-minus-1] PASSED [  9%]
+tests/test_orders.py::test_O6_invalid_order_raises_and_changes_nothing[O4-BVA-price-0] PASSED [ 10%]
+tests/test_orders.py::test_O6_invalid_order_raises_and_changes_nothing[O4-BVA-price-minus-1] PASSED [ 11%]
+tests/test_orders.py::test_O6_invalid_order_raises_and_changes_nothing[O5-BVA-qty-N+1] PASSED [ 12%]
+tests/test_orders.py::test_O6_invalid_order_raises_and_changes_nothing[O5-EP-K1-zero-stock] PASSED [ 13%]
+tests/test_orders.py::test_O6_invalid_order_after_valid_one_changes_nothing PASSED [ 14%]
+tests/test_orders.py::test_O1_duplicate_order_id_rejected_in_every_state[ST-PLACED-place-dup] PASSED [ 15%]
+tests/test_orders.py::test_O1_duplicate_order_id_rejected_in_every_state[ST-SHIPPED-place-dup] PASSED [ 16%]
+tests/test_orders.py::test_O1_duplicate_order_id_rejected_in_every_state[ST-CANCELLED-place-dup] PASSED [ 17%]
+tests/test_orders.py::test_L2_ship_placed_order_sets_shipped_and_keeps_stock PASSED [ 18%]
+tests/test_orders.py::test_L3_cancel_placed_order_sets_cancelled_and_restores_stock PASSED [ 20%]
+tests/test_orders.py::test_L3_cancel_restores_only_that_orders_quantity PASSED [ 21%]
+tests/test_orders.py::test_L3_stock_restored_by_cancel_can_be_ordered_again PASSED [ 22%]
+tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-SHIPPED-ship] PASSED [ 23%]
+tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-SHIPPED-cancel] FAILED [ 24%]
+tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-CANCELLED-ship] PASSED [ 25%]
+tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-CANCELLED-cancel] PASSED [ 26%]
+tests/test_orders.py::test_L3_double_cancel_restores_stock_exactly_once PASSED [ 27%]
+tests/test_orders.py::test_L5_unknown_order_id_raises_key_error[ST-none-ship] PASSED [ 28%]
+tests/test_orders.py::test_L5_unknown_order_id_raises_key_error[ST-none-cancel] PASSED [ 29%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-1-False-False] PASSED [ 30%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-1-False-True] PASSED [ 31%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-1-True-False] PASSED [ 32%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-1-True-True] PASSED [ 33%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-10000-False-False] PASSED [ 34%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-10000-False-True] PASSED [ 35%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-10000-True-False] PASSED [ 36%]
+tests/test_pricing.py::test_P1_discount_rate_negative_subtotal_raises[-10000-True-True] PASSED [ 37%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-1-False-False] PASSED [ 38%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-1-False-True] PASSED [ 40%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-1-True-False] PASSED [ 41%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-1-True-True] PASSED [ 42%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-20000-False-False] PASSED [ 43%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-20000-False-True] PASSED [ 44%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-20000-True-False] PASSED [ 45%]
+tests/test_pricing.py::test_P1_shipping_fee_negative_subtotal_raises[-20000-True-True] PASSED [ 46%]
+tests/test_pricing.py::test_P1_order_total_negative_subtotal_raises[False-False-False] PASSED [ 47%]
+tests/test_pricing.py::test_P1_order_total_negative_subtotal_raises[True-True-True] PASSED [ 48%]
+tests/test_pricing.py::test_P1_zero_subtotal_is_valid_for_discount[BVA0-premium] PASSED [ 49%]
+tests/test_pricing.py::test_P1_zero_subtotal_is_valid_for_discount[BVA0-coupon] PASSED [ 50%]
+tests/test_pricing.py::test_P1_zero_subtotal_is_valid_for_discount[BVA0-none] PASSED [ 51%]
+tests/test_pricing.py::test_P1_zero_subtotal_is_valid_for_shipping PASSED [ 52%]
+tests/test_pricing.py::test_discount_rate_decision_table[R1-P2-P4] PASSED [ 53%]
+tests/test_pricing.py::test_discount_rate_decision_table[R2-P2] PASSED   [ 54%]
+tests/test_pricing.py::test_discount_rate_decision_table[R3-P3] PASSED   [ 55%]
+tests/test_pricing.py::test_discount_rate_decision_table[R4-P3] PASSED   [ 56%]
+tests/test_pricing.py::test_discount_rate_decision_table[R5-P2-P4] PASSED [ 57%]
+tests/test_pricing.py::test_discount_rate_decision_table[R6-P2] PASSED   [ 58%]
+tests/test_pricing.py::test_discount_rate_decision_table[R7-P3] PASSED   [ 60%]
+tests/test_pricing.py::test_discount_rate_decision_table[R8-P3] PASSED   [ 61%]
+tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-9999-premium-P2] PASSED [ 62%]
+tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-10000-premium-P2] PASSED [ 63%]
+tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-10001-premium-P2] PASSED [ 64%]
+tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-10000-premium-coupon-P4] PASSED [ 65%]
+tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-9999-coupon-P3] PASSED [ 66%]
+tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-10000-coupon-P3] PASSED [ 67%]
+tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-10000-none-P3] PASSED [ 68%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R1-S1] PASSED    [ 69%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R2-S1] PASSED    [ 70%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R3-S1] PASSED    [ 71%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R4-S1] PASSED    [ 72%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R5-S2] PASSED    [ 73%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R6-S2] PASSED    [ 74%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R7-S3] PASSED    [ 75%]
+tests/test_pricing.py::test_shipping_fee_decision_table[R8-S4] PASSED    [ 76%]
+tests/test_pricing.py::test_shipping_fee_threshold_boundaries[BVA-14999-S4] PASSED [ 77%]
+tests/test_pricing.py::test_shipping_fee_threshold_boundaries[BVA-14999-premium-S2] PASSED [ 78%]
+tests/test_pricing.py::test_shipping_fee_threshold_boundaries[BVA-14999-express-S3] PASSED [ 80%]
+tests/test_pricing.py::test_shipping_fee_threshold_boundaries[BVA-15000-S1] PASSED [ 81%]
+tests/test_pricing.py::test_shipping_fee_threshold_boundaries[BVA-15000-express-S1] PASSED [ 82%]
+tests/test_pricing.py::test_shipping_fee_threshold_boundaries[BVA-15001-S1] PASSED [ 83%]
+tests/test_pricing.py::test_order_total_formula[T1-zero] PASSED          [ 84%]
+tests/test_pricing.py::test_order_total_formula[T1-D4-H4] PASSED         [ 85%]
+tests/test_pricing.py::test_order_total_formula[T1-D3-H4] PASSED         [ 86%]
+tests/test_pricing.py::test_order_total_formula[T1-D2-H2] PASSED         [ 87%]
+tests/test_pricing.py::test_order_total_formula[T1-D4-H3] PASSED         [ 88%]
+tests/test_pricing.py::test_order_total_formula[T1-D1-H2-BVA10000] PASSED [ 89%]
+tests/test_pricing.py::test_order_total_formula[T1-T2-D1-BVA10001] PASSED [ 90%]
+tests/test_pricing.py::test_order_total_formula[T1-P4-no-stacking] PASSED [ 91%]
+tests/test_pricing.py::test_order_total_formula[T1-D1-H1] PASSED         [ 92%]
+tests/test_pricing.py::test_T2_discount_rounded_down[T2-premium-999.9] PASSED [ 93%]
+tests/test_pricing.py::test_T2_discount_rounded_down[T2-coupon-99.95] PASSED [ 94%]
+tests/test_pricing.py::test_T2_discount_rounded_down[T2-premium-2249.85] PASSED [ 95%]
+tests/test_pricing.py::test_T3_shipping_uses_original_subtotal[T3-coupon-at-threshold] PASSED [ 96%]
+tests/test_pricing.py::test_T3_shipping_uses_original_subtotal[T3-premium-above-threshold] PASSED [ 97%]
+tests/test_starter.py::test_standard_shipping PASSED                     [ 98%]
+tests/test_starter.py::test_order_reduces_stock PASSED                   [100%]
+
+=================================== FAILURES ===================================
+_______ test_L1_L4_terminal_state_rejects_transition[ST-SHIPPED-cancel] ________
+
+shop = <bookstore.orders.Bookstore object at 0x105730290>, first = 'ship'
+second = 'cancel', status = 'SHIPPED'
+
+    @pytest.mark.parametrize("first,second,status", [
+        pytest.param('ship', 'ship', 'SHIPPED', id="ST-SHIPPED-ship"),
+        pytest.param('ship', 'cancel', 'SHIPPED', id="ST-SHIPPED-cancel"),
+        pytest.param('cancel', 'ship', 'CANCELLED', id="ST-CANCELLED-ship"),
+        pytest.param('cancel', 'cancel', 'CANCELLED', id="ST-CANCELLED-cancel"),
+    ])
+    def test_L1_L4_terminal_state_rejects_transition(shop, first, second, status):
+        shop.place('O1', 'A', 2, 100)
+        getattr(shop, first)('O1')
+        before = snapshot(shop)
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_orders.py:160: Failed
+=========================== short test summary info ============================
+FAILED tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-SHIPPED-cancel]
+========================= 1 failed, 94 passed in 0.04s =========================
