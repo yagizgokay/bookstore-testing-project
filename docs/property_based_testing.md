@@ -77,7 +77,7 @@ All three known defects were found independently, with shrunk minimal counterexa
 | D-02 | `O5_O7_any_quantity_up_to_stock_is_accepted`, `O6_invalid_order_never_changes_state`, stateful | `stock=1, qty=1` → `ValueError: insufficient stock` |
 | D-03 | stateful | `setup(a=0, b=2)` → `place('O2', 'B', qty=1)` → `ship('O2')` → `cancel('O2')` → *did not raise* `ValueError` |
 
-The shrunk examples are exactly the boundary values chosen by hand in Phase A: subtotal = 10,000, quantity = stock, and SHIPPED × cancel. This is independent confirmation of the BVA and state-table design.
+The shrunk examples fall on the same boundary cases (subtotal = 10,000; quantity = stock) and the same state-table row (SHIPPED × cancel) that were chosen by hand in Phase A. This is independent confirmation of the BVA and state-table design. The concrete inputs can differ: for D-02 Hypothesis found stock = 1, while the hand-written test uses stock = 5.
 
 ### Mutation experiment (round 2)
 

@@ -73,9 +73,9 @@ All re-run results matched the recorded evidence exactly. That includes, for eve
 |---|---|---|
 | ZIP with the final app, all tests, `requirements.txt`, README and the workflow; no venv, caches or credentials | ⏳ | Nothing unwanted is tracked in git (checked). The ZIP will be built from a clean `git archive`. |
 | README with instructions for running the final tests | ✅ | `README.md` updated in `9b25c91`. Every command in it was executed: sections 2–6 locally, and section 7 (`tools/verify_all.sh`) in a new fresh clone, with all results matching. |
-| English report (PDF or DOCX): names, student IDs, repository link, contribution statement, designs, traceability, defects, coverage, mutation table, CI evidence, flaky study | ⏳ | All content exists in `docs/`. **Needed from the students:** names, student IDs, team members and the contribution statement. |
-| Supporting evidence: terminal outputs, coverage reports, CI screenshots **or** run links, mutation log | ✅ / ⏳ | Outputs, coverage reports, run links and the mutation log are all present. CI screenshots are optional, since the brief says "or run links", but are recommended for the report. |
-| Conclusion: most effective tests, whether coverage guaranteed fault detection, how CI helped, limitations | ⏳ | The material is in `docs/coverage_and_mutation.md` and `docs/ci_and_flaky.md`; the conclusion is written in the report. |
+| English report (PDF or DOCX): names, student IDs, repository link, contribution statement, designs, traceability, defects, coverage, mutation table, CI evidence, flaky study | ✅ | The report is written and contains every listed item. The supporting material is in `docs/`. |
+| Supporting evidence: terminal outputs, coverage reports, CI screenshots **or** run links, mutation log | ✅ | Outputs, coverage reports, run links and the mutation log are all present. CI screenshots and run links are included in the report. |
+| Conclusion: most effective tests, whether coverage guaranteed fault detection, how CI helped, limitations | ✅ | Written in Section 11 of the report; the supporting material is in `docs/coverage_and_mutation.md` and `docs/ci_and_flaky.md`. |
 | All numbers from our own experiments | ✅ | Every number in `docs/` was re-produced in the fresh-clone re-run |
 
 ## Observations noticed during re-verification
@@ -83,4 +83,3 @@ All re-run results matched the recorded evidence exactly. That includes, for eve
 1. The initial push created **two** successful CI runs for the initial commit (46370164841 and 46370166457). The likely cause is that the branch and the `baseline` tag were pushed separately, each as a `push` event. This is harmless, and it is mentioned so that the run list is not confusing.
 2. The git history contains the TEMP fault commit `a982cf9` and its revert. This is intentional, because the brief requires the fault to be pushed. The final application code does not contain the fault.
 3. Run 46370962950 (Phase A commit) is red **by design**: the expanded tests were pushed before the defects were fixed. It can be shown as extra evidence of "failures recorded before fixing".
-4. `tools/mutation/mutants.json` has an uncommitted one-character whitespace change (a leading space on line 1). The JSON is still valid and gives the same 27 mutants. It should be reverted or committed before the ZIP is built.
