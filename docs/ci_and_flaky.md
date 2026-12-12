@@ -1,6 +1,6 @@
 # Phase C: Continuous Integration and Flaky-Test Investigation
 
-Repository: https://github.com/yagizgokay/bookstore-testing-project (private)
+Repository: https://github.com/yagizgokay/bookstore-testing-project (public)
 
 ## 1. Inspection of `.github/workflows/tests.yml`
 

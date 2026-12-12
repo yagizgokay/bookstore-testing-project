@@ -14,7 +14,7 @@ All re-run results matched the recorded evidence exactly. That includes, for eve
 | Requirement | Status | Evidence |
 |---|---|---|
 | Python 3.12, install `requirements.txt`, run `pytest -v` and coverage | ✅ | `evidence/baseline/`; re-run: 2 passed; statements 30/50, branches 11/26 |
-| GitHub repo (private) and original code in the initial commit, including `.github` | ✅ | commit `71abd17`, tag `baseline`; `.github/workflows/tests.yml` tracked; repo private |
+| GitHub repo (preferably private) and original code in the initial commit, including `.github` | ✅ | commit `71abd17`, tag `baseline`; `.github/workflows/tests.yml` tracked; the repo was private during development and is now public |
 | Baseline recorded without changing the starter tests or implementation | ✅ | `git diff baseline HEAD -- tests/test_starter.py .github/workflows/tests.yml` is empty |
 
 ## §5 Phase A: test design
