@@ -7,7 +7,7 @@ Re-verified on 2026-11-30 from a **fresh clone** of the GitHub repository, in a 
 
 All re-run results matched the recorded evidence exactly. That includes, for every mutant in all four mutation runs, the outcome and the list of killing tests, and for each flaky-demo seed, the execution order and the outcome.
 
-✅ = done and verified · ⏳ = still to do (final submission)
+✅ = done and verified
 
 ## §2 Setup and baseline
 
@@ -71,7 +71,7 @@ All re-run results matched the recorded evidence exactly. That includes, for eve
 
 | Requirement | Status | Note |
 |---|---|---|
-| ZIP with the final app, all tests, `requirements.txt`, README and the workflow; no venv, caches or credentials | ⏳ | Nothing unwanted is tracked in git (checked). The ZIP will be built from a clean `git archive`. |
+| ZIP with the final app, all tests, `requirements.txt`, README and the workflow; no venv, caches or credentials | ✅ | Nothing unwanted is tracked in git (checked). The ZIP is built with `git archive`, so it contains only tracked files. |
 | README with instructions for running the final tests | ✅ | `README.md` updated in `9b25c91`. Every command in it was executed: sections 2–6 locally, and section 7 (`tools/verify_all.sh`) in a new fresh clone, with all results matching. |
 | English report (PDF or DOCX): names, student IDs, repository link, contribution statement, designs, traceability, defects, coverage, mutation table, CI evidence, flaky study | ✅ | The report is written and contains every listed item. The supporting material is in `docs/`. |
 | Supporting evidence: terminal outputs, coverage reports, CI screenshots **or** run links, mutation log | ✅ | Outputs, coverage reports, run links and the mutation log are all present. CI screenshots and run links are included in the report. |
