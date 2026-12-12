@@ -20,9 +20,9 @@ at baseline $PY -m pytest -v -p no:cacheprovider 2>&1 | tail -1
 h "BASELINE: coverage (exact brief command)"
 at baseline sh -c "$PY -m pytest $COV -p no:cacheprovider 2>&1 | sed -n '/^Name/,/^TOTAL/p'; grep -oE '(lines|branches)-(valid|covered)=.[0-9]+.' coverage.xml | head -4 | tr '\n' ' '; echo"
 
-h "PHASE B: example suite (Phase A commit 3434073 tests) on ORIGINAL code"
+h "PHASE B: example suite (Phase A commit 91d3353 tests) on ORIGINAL code"
 W=$(mktemp -d); git worktree add -q --detach "$W" baseline
-git show 3434073:tests/test_pricing.py > "$W/tests/test_pricing.py"; git show 3434073:tests/test_orders.py > "$W/tests/test_orders.py"
+git show 91d3353:tests/test_pricing.py > "$W/tests/test_pricing.py"; git show 91d3353:tests/test_orders.py > "$W/tests/test_orders.py"
 (cd "$W" && $PY -m pytest -q -rf -p no:cacheprovider 2>&1 | grep -E '^FAILED|passed|failed')
 h "PHASE B: expanded example suite coverage on ORIGINAL code"
 (cd "$W" && $PY -m pytest $COV -q -p no:cacheprovider 2>&1 | grep TOTAL; grep -o '\(lines\|branches\)-\(valid\|covered\)="[0-9]*"' coverage.xml | head -4 | tr '\n' ' '; echo)
@@ -31,13 +31,13 @@ cp tests/test_properties.py "$W/tests/"
 (cd "$W" && $PY -m pytest tests/test_properties.py -q -rf -p no:cacheprovider 2>&1 | grep -E '^FAILED|passed|failed')
 git worktree remove --force "$W"
 
-for c in 5757a17 94c85c1 2b730e2; do
+for c in 8b214a4 38a0079 d2498db; do
   h "PHASE B: after fix commit $c ($(git log -1 --format=%s $c | cut -c1-40))"
   at $c sh -c "$PY -m pytest -q -rf -p no:cacheprovider 2>&1 | grep -E '^FAILED|passed|failed'"
 done
 
-h "MUTANT SAFETY: implementation at HEAD == corrected (2b730e2)?"
-git diff --stat 2b730e2 HEAD -- bookstore; echo "(empty above = identical, no active mutant committed)"
+h "MUTANT SAFETY: implementation at HEAD == corrected (d2498db)?"
+git diff --stat d2498db HEAD -- bookstore; echo "(empty above = identical, no active mutant committed)"
 
 h "HEAD: full suite (exact brief coverage command)"
 $PY -m pytest $COV -p no:cacheprovider 2>&1 | sed -n '/^Name/,/^TOTAL/p;/passed\|failed/p'

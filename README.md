@@ -3,8 +3,8 @@
 This project tests and corrects a small Python bookstore application: pricing, inventory and the order lifecycle. The authoritative requirements are in the project brief; the implementation is **not** the specification.
 
 - Repository: https://github.com/yagizgokay/bookstore-testing-project
-- Original starter code: tag `baseline` (commit `4ea39af`)
-- Corrected code: defects D-01..D-03 fixed in commits `5757a17`, `94c85c1`, `2b730e2`
+- Original starter code: tag `baseline` (commit `71abd17`)
+- Corrected code: defects D-01..D-03 fixed in commits `8b214a4`, `38a0079`, `d2498db`
 
 ## Requirements
 

@@ -49,7 +49,7 @@ Full logs and step results: `evidence/ci/run{1,2,3}_*.log` and `evidence/ci/runs
   - the example-based BVA tests (3)
   - the property-based tests (3); Hypothesis shrank each failure to `subtotal = 10000`
 - **Artifact:** the upload step still ran and succeeded, because of `if: always()`.
-- **Restoration (run 3):** `git revert` of the TEMP commit. `git diff cc6ae05 952855e -- bookstore` is empty, so the code is byte-identical to the code before the fault. CI returned to green.
+- **Restoration (run 3):** `git revert` of the TEMP commit. `git diff 598a4b4 99e3ded -- bookstore` is empty, so the code is byte-identical to the code before the fault. CI returned to green.
 
 The CI screenshots for the report should be taken from the three run pages linked above.
 

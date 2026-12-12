@@ -1,6 +1,6 @@
 # Phase B: Defect Reports
 
-All defects were found by running the expanded suite against the unmodified implementation (tag `baseline`, commit `4ea39af`). The result was 5 failed and 90 passed. Evidence: `evidence/phase_b/expanded_suite_on_original.txt`.
+All defects were found by running the expanded suite against the unmodified implementation (tag `baseline`, commit `71abd17`). The result was 5 failed and 90 passed. Evidence: `evidence/phase_b/expanded_suite_on_original.txt`.
 
 Each defect was then corrected in its own commit. The full suite was re-run after each fix; outputs are in `evidence/phase_b/after_fix_D-0*.txt`.
 
@@ -19,7 +19,7 @@ Each defect was then corrected in its own commit. The full suite was re-run afte
 | Root cause | Off-by-one relational operator. The condition is `subtotal > 10000`, but the requirement says "at least". |
 | Proposed correction | `if premium and subtotal >= 10000:` |
 | Detected by design technique | BVA on the discount threshold (on-point value 10,000). The 9,999 and 10,001 tests pass, so only the exact boundary exposes the defect. |
-| Fix commit | `5757a17` |
+| Fix commit | `8b214a4` |
 
 ---
 
@@ -36,7 +36,7 @@ Each defect was then corrected in its own commit. The full suite was re-run afte
 | Root cause | Off-by-one relational operator. The condition is `quantity >= self.stock[sku]` instead of `quantity > self.stock[sku]`. |
 | Proposed correction | `if quantity > self.stock[sku]:` |
 | Detected by design technique | BVA on quantity at the upper valid boundary (quantity = N). N − 1 passes and N + 1 is correctly rejected. |
-| Fix commit | `94c85c1` |
+| Fix commit | `38a0079` |
 
 ---
 
@@ -53,7 +53,7 @@ Each defect was then corrected in its own commit. The full suite was re-run afte
 | Root cause | Wrong guard. `cancel` rejects only `CANCELLED` (`status == 'CANCELLED'`) instead of every state other than `PLACED`. `ship` uses the correct guard. |
 | Proposed correction | `if order['status'] != 'PLACED':` |
 | Detected by design technique | State-transition table, invalid-transition row SHIPPED × cancel. |
-| Fix commit | `2b730e2` |
+| Fix commit | `d2498db` |
 
 ---
 

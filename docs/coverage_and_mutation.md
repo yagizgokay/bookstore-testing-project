@@ -39,7 +39,7 @@ No statements or branch outcomes remain uncovered, so there are no remaining cov
 
 ### Method
 
-- **Code under test:** the corrected implementation, commit `2b730e2`. With it, all 95 tests pass. The runner checks that this baseline passes before testing any mutant.
+- **Code under test:** the corrected implementation, commit `d2498db`. With it, all 95 tests pass. The runner checks that this baseline passes before testing any mutant.
 - **Mutant definitions:** `tools/mutation/mutants.json`, 27 mutants. Each changes one expression.
 - **Operators:**
   - ROR: relational operator replacement
