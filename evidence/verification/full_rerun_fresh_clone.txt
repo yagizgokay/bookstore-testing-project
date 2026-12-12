@@ -1,0 +1,101 @@
+# fresh clone verification 2026-11-30 10:41 +03 | HEAD 7a7b32b | Python 3.12.6
+
+######## SETUP: starter tests and workflow untouched since baseline?
+(empty above = unchanged)
+.github/workflows/tests.yml
+
+######## BASELINE (tag baseline): pytest -v
+============================== 2 passed in 0.68s ===============================
+
+######## BASELINE: coverage (exact brief command)
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27     12     10      3    49%   11, 13, 15, 23-26, 29-33
+bookstore/pricing.py       23      8     16      8    59%   3, 5, 7, 9, 15, 17, 19, 21
+-------------------------------------------------------------------
+TOTAL                      50     20     26     11    54%
+lines-valid="50" lines-covered="30" branches-valid="26" branches-covered="11" 
+
+######## PHASE B: example suite (Phase A commit 3434073 tests) on ORIGINAL code
+FAILED tests/test_orders.py::test_O5_O7_valid_quantity_boundaries[BVA-qty-N-exact-stock-O5]
+FAILED tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-SHIPPED-cancel]
+FAILED tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-10000-premium-P2]
+FAILED tests/test_pricing.py::test_discount_rate_threshold_boundaries[BVA-10000-premium-coupon-P4]
+FAILED tests/test_pricing.py::test_order_total_formula[T1-D1-H2-BVA10000] - a...
+5 failed, 90 passed in 0.32s
+
+######## PHASE B: expanded example suite coverage on ORIGINAL code
+TOTAL                      50      0     26      0   100%
+lines-valid="50" lines-covered="50" branches-valid="26" branches-covered="26" 
+
+######## PROPERTY tests on ORIGINAL code
+E           # The test always failed when commented parts were varied together.
+E               # The test always failed when commented parts were varied together.
+FAILED tests/test_properties.py::test_PB_discount_matches_specification - ass...
+FAILED tests/test_properties.py::test_PB_T1_T2_T3_total_matches_specification
+FAILED tests/test_properties.py::test_PB_O5_O7_any_quantity_up_to_stock_is_accepted
+FAILED tests/test_properties.py::test_PB_O6_invalid_order_never_changes_state
+FAILED tests/test_properties.py::test_PB_stateful_order_lifecycle::runTest - ...
+5 failed, 8 passed in 3.07s
+
+######## PHASE B: after fix commit 5757a17 (Fix D-01: premium 15% discount applies a)
+FAILED tests/test_orders.py::test_O5_O7_valid_quantity_boundaries[BVA-qty-N-exact-stock-O5]
+FAILED tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-SHIPPED-cancel]
+2 failed, 93 passed in 0.39s
+
+######## PHASE B: after fix commit 94c85c1 (Fix D-02: allow ordering exactly the ava)
+FAILED tests/test_orders.py::test_L1_L4_terminal_state_rejects_transition[ST-SHIPPED-cancel]
+1 failed, 94 passed in 0.32s
+
+######## PHASE B: after fix commit 2b730e2 (Fix D-03: only PLACED orders can be canc)
+95 passed in 0.32s
+
+######## MUTANT SAFETY: implementation at HEAD == corrected (2b730e2)?
+(empty above = identical, no active mutant committed)
+
+######## HEAD: full suite (exact brief coverage command)
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+lines-valid="50" lines-covered="50" branches-valid="26" branches-covered="26" 
+
+######## HEAD: starter suite coverage on corrected code
+TOTAL                      50     20     26     11    54%
+2 passed in 0.29s
+lines-valid="50" lines-covered="30" branches-valid="26" branches-covered="11" 
+
+######## HEAD: test counts per file
+tests/test_orders.py 28
+tests/test_pricing.py 65
+tests/test_properties.py 13
+tests/test_starter.py 2
+default collection: 108 tests collected in 0.32s
+
+######## MUTATION: re-run all suites (labels verify_*)
+starter: score=8.0 counts={'killed': 2, 'survived': 23, 'equivalent': 1, 'invalid': 1, 'timeout': 0}
+examples: score=100.0 counts={'killed': 25, 'survived': 0, 'equivalent': 1, 'invalid': 1, 'timeout': 0}
+properties: score=100.0 counts={'killed': 25, 'survived': 0, 'equivalent': 1, 'invalid': 1, 'timeout': 0}
+expanded: score=100.0 counts={'killed': 25, 'survived': 0, 'equivalent': 1, 'invalid': 1, 'timeout': 0}
+
+######## MUTATION: compare per-mutant outcome + killing tests with recorded evidence
+round1_starter vs verify_starter: 27 mutants, differences: none
+round2_examples vs verify_examples: 27 mutants, differences: none
+round2_properties vs verify_properties: 27 mutants, differences: none
+round2_expanded vs verify_expanded: 27 mutants, differences: none
+
+######## PROPERTY: 10x repeat on corrected code
+   1 13 passed in 1.61s
+   5 13 passed in 1.63s
+   3 13 passed in 1.64s
+   1 13 passed in 1.65s
+
+######## FLAKY demo: 10 seeded runs before/after
+before: 2/10 runs fully passed
+after: 10/10 runs fully passed
+before: per-seed order+outcome identical to recorded evidence
+after: per-seed order+outcome identical to recorded evidence
